@@ -1,0 +1,98 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #1b1b1b;
+    overflow: hidden; /* Evita rebotes de scroll en móvil */
+}
+
+/* Bloqueo de gestos nativos para evitar interferencias con el juego */
+body, .play-board {
+    touch-action: none; 
+    user-select: none;  
+    -webkit-user-select: none; /* Soporte para Safari/iOS */
+}
+
+.mago_utena {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.2;
+    z-index: -1;
+}
+
+.texts {
+    color: aliceblue;
+    margin: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: fixed;
+    bottom: 10px;
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+.wrapper {
+    /* En móvil usamos 95vmin para que el tablero sea lo más grande posible */
+    /* En PC se mantendrá en un tamaño cómodo */
+    width: 90vmin;
+    max-width: 600px; /* Límite para que en monitores ultra-wide no sea gigante */
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px; 
+    overflow: hidden;
+    background-color: #292929;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.game-details {
+    color: aliceblue;
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    background: #212121;
+}
+
+.play-board {
+    width: 100%;
+    /* Aspect-ratio asegura que el tablero sea siempre un cuadrado perfecto */
+    aspect-ratio: 1 / 1; 
+    background: #545457;
+    display: grid;
+    /* Tu cuadrícula de 30x30 */
+    grid-template-columns: repeat(30, 1fr);
+    grid-template-rows: repeat(30, 1fr);
+}
+
+/* Estilos para los elementos del juego */
+.play-board .food {
+    background-color: #ff0000;
+    border-radius: 20%; /* Un toque redondeado para la comida */
+}
+
+.play-board .head {
+    background-color: #4CAF50; /* Un verde más vivo para la serpiente */
+    border: 0.1px solid #1b1b1b; /* Separación mínima entre segmentos */
+}
+
+/* Ajustes específicos para teléfonos muy pequeños */
+@media (max-width: 400px) {
+    .game-details {
+        font-size: 1rem;
+        padding: 10px 15px;
+    }
+}
